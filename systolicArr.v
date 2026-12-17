@@ -30,7 +30,9 @@ module systolicArr (
   output reg     done,    
   output [511:0] c_flat
 );
-	reg [127:0] a_tb, b_tb; // data that testbench is allowed to change
+  localparam N = 4;           // array dimension (4x4)
+
+  reg [127:0] a_buf, b_buf;   // A and B latched on start, so the testbench can change a_flat/b_flat afterwards
   reg [4:0]   t;              // feed-cycle counter
   reg         running;
 
@@ -40,8 +42,8 @@ module systolicArr (
       done    <= 1'b0;
       t       <= 5'd0;
     end else if (start) begin
-      a_tb   <= a_flat;
-      b_tb   <= b_flat;
+      a_buf   <= a_flat;
+      b_buf   <= b_flat;
       running <= 1'b1;
       done    <= 1'b0;
       t       <= 5'd0;
